@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "og": "node scripts/render-og.mjs",
     "data:countries": "node scripts/prepare-countries.mjs",
     "check": "eslint && next typegen && tsc --noEmit && vitest run && next build",
     "data:catalogue": "node --env-file-if-exists=.env.local scripts/fetch-catalogue.mjs",

@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-16T07:35:08.004Z",
         "reason": "Claude: .window is a picture frame around a cropped screenshot; the detected text is raster pixels inside the image, not DOM text. Images fill their hairline frame by design, matching DESIGN.md's poster-print rule (2:3 image in a 1px hairline). File is a render-only asset composition source, not product UI."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/og/compose.html"
+        ],
+        "createdAt": "2026-12-18T05:13:13.851Z",
+        "reason": "Claude: share-card composer, not a UI surface. Inset is absolute (.title-block at left 76px / top 150px inside the 1200x630 .asset plate), which the static check cannot resolve; verified in the rendered public/og.png that text clears every edge by 76px or more."
       }
     ]
   }

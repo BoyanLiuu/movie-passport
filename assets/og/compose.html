@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  Share-card composition source for Movie Passport.
+
+  The #og block below is screenshotted 1:1 with Playwright (scripts/render-og.mjs)
+  and written to public/og.png, the og:image served to LinkedIn, Slack, iMessage
+  and the rest. It reuses the live 1440x900 world screenshot captured for the
+  README, so the globe shown is the real product, not an illustration.
+
+  Same plate vocabulary as the README composer: velvet ground, warm stipple,
+  burnished stars, and the globe masked out of its chrome so light falls off
+  into the black instead of ending at a seam.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --silver-bright: #f1ede8;
+        --silver: #dbd6d1;
+        --pewter: #a7a39a;
+        --smoke: #3c3a37;
+        --velvet: #0b0b0b;
+        --cinzel: "Cinzel", "Trajan Pro", Georgia, serif;
+        --spectral: "Spectral", Georgia, "Times New Roman", serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #202020;
+      }
+
+      /* A rocked mezzotint plate: velvet ground under a fine warm stipple. */
+      .asset {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--velvet);
+        color: var(--silver);
+      }
+
+      .asset::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(167, 163, 154, 0.055) 0.5px,
+          transparent 0.6px
+        );
+        background-size: 3px 3px;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .stars i {
+        position: absolute;
+        background: var(--silver-bright);
+        border-radius: 50%;
+      }
+
+      /* ---------- the share card ---------- */
+
+      #og {
+        width: 1200px;
+        height: 630px;
+      }
+
+      /*
+        The globe, lifted out of the world screenshot. Source geometry at native
+        1440x900: sphere centre (722, 455) radius 295, with the poster ring
+        standing off the rim to about r 365. At 0.78 and placed at (1000, 360)
+        the sphere runs off the right edge — a bleed reads as intended where a
+        fade at the frame reads as a mistake.
+
+        Two masks, intersected. The radial one feathers the left and bottom into
+        the velvet. The linear one cuts the strip above y=55, where the app's own
+        search field sits: the poster ring starts at y=75, so there is a 20px
+        band to land the cut in. Everything else of the product's chrome (the
+        on-page wordmark, ABOUT & CREDITS, the left rail, the bottom captions)
+        falls outside the radial or off the plate entirely.
+      */
+      #og .globe {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-image: url("../readme/source/shot-world.webp");
+        background-repeat: no-repeat;
+        background-size: 1123px 702px; /* 1440x900 at 0.78 */
+        background-position: 437px 5px;
+        -webkit-mask-image:
+          radial-gradient(circle 300px at 1000px 360px, #000 95%, transparent 100%),
+          linear-gradient(to bottom, transparent 55px, #000 75px);
+        mask-image:
+          radial-gradient(circle 300px at 1000px 360px, #000 95%, transparent 100%),
+          linear-gradient(to bottom, transparent 55px, #000 75px);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+
+      #og .title-block {
+        position: absolute;
+        left: 76px;
+        top: 150px;
+        width: 520px;
+        z-index: 2;
+      }
+
+      /*
+        Set over two lines on purpose, not by wrapping: the card is read at
+        thumbnail size in a feed, where one 1200px-wide line of Cinzel would
+        collapse to nothing.
+      */
+      .wordmark {
+        font-family: var(--cinzel);
+        font-weight: 500;
+        font-size: 54px;
+        letter-spacing: 0.17em;
+        color: var(--silver-bright);
+        line-height: 1.16;
+      }
+
+      .tagline {
+        font-family: var(--spectral);
+        font-style: italic;
+        font-size: 23px;
+        color: var(--pewter);
+        margin-top: 20px;
+      }
+
+      /* The fleuron rule: two hairlines meeting a small open diamond. */
+      .fleuron {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 30px 0 30px;
+      }
+      .fleuron span {
+        height: 1px;
+        background: var(--smoke);
+      }
+      .fleuron span:first-child {
+        width: 140px;
+      }
+      .fleuron span:last-child {
+        flex: 1;
+      }
+      .fleuron b {
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--pewter);
+        transform: rotate(45deg);
+      }
+
+      .lede {
+        font-family: var(--spectral);
+        font-size: 21px;
+        line-height: 1.68;
+        color: var(--silver);
+      }
+
+      .meta {
+        font-family: var(--cinzel);
+        font-size: 16px;
+        letter-spacing: 0.2em;
+        color: var(--pewter);
+        margin-top: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="asset" id="og">
+      <div class="stars"></div>
+      <div class="globe"></div>
+      <div class="title-block">
+        <div class="wordmark">MOVIE<br />PASSPORT</div>
+        <div class="tagline">Travel the world through films.</div>
+        <div class="fleuron"><span></span><b></b><span></span></div>
+        <div class="lede">
+          An interactive globe of world cinema.<br />
+          Spin the Earth, pick a country, and see<br />
+          the films it made.
+        </div>
+        <div class="meta">TEN FILMS FROM EVERY COUNTRY</div>
+      </div>
+    </div>
+
+    <script>
+      // Sparse burnished points, deterministic so re-renders are identical.
+      let seed = 20261217;
+      const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+      for (const host of document.querySelectorAll(".stars")) {
+        const w = host.parentElement.offsetWidth;
+        const h = host.parentElement.offsetHeight;
+        const n = Math.round((w * h) / 9000);
+        for (let i = 0; i < n; i++) {
+          const s = document.createElement("i");
+          const r = 0.7 + rnd() * 1.1;
+          s.style.width = s.style.height = r.toFixed(2) + "px";
+          s.style.left = (rnd() * w).toFixed(1) + "px";
+          s.style.top = (rnd() * h).toFixed(1) + "px";
+          s.style.opacity = (0.14 + rnd() * 0.4).toFixed(2);
+          host.appendChild(s);
+        }
+      }
+    </script>
+  </body>
+</html>
